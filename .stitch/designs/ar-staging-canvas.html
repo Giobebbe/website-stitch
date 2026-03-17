@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Immersive Ecosystem - AR Staging Canvas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#f0aa42",
+          "background-light": "#f8f7f6",
+          "background-dark": "#0A0A0B",
+          "surface": "rgba(22, 22, 24, 0.6)", 
+        },
+        fontFamily: {
+          "display": ["Manrope", "sans-serif"]
+        },
+        borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+      },
+    },
+  }
+</script>
+<style>
+  body {
+    font-family: 'Manrope', sans-serif;
+    overscroll-behavior: none; /* Prevent pull-to-refresh on mobile */
+  }
+  
+  /* Hide scrollbar for the carousel but allow scrolling */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 h-screen w-screen overflow-hidden font-display selection:bg-primary/30">
+<!-- 3D Canvas Background Simulation (Image as Placeholder for WebGL) -->
+<div class="absolute inset-0 w-full h-full -z-10">
+<!-- Simulated 3D Environment -->
+<div class="w-full h-full bg-center bg-cover" data-alt="Luxurious modern living room interior" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAr7qyXYW7dNFkcjkzgHOwnIuM4GXuHxkfxgL4jDTBhaGolavsVXCVr2wSjB2PMOGcHe6I8sQ4Jl-c9hH9SlZR9Ish4vJHFrVmYwJktNOHDzHry31ZCVufSQlYYYL21JVAoy4YxQsFedOrQ5LZbyo-6JulUNVyHWwgy77e2llObnShyVXNDeM8XGSTGctuNLJIgMjW-S58mqtfAdAcG3yvcxs_KH_-Qi82074zvDu02IJTaZB3w19eo5cYBPnTdqENQMOAsMaWgDDQ');"></div>
+<!-- Subtle gradient overlay for better UI visibility -->
+<div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60"></div>
+</div>
+<!-- Main UI Overlay Container -->
+<div class="relative flex h-full w-full flex-col justify-between p-4 sm:p-6 pointer-events-none">
+<!-- Top HUD: Exit & Compass -->
+<div class="flex items-start justify-between w-full pointer-events-auto">
+<!-- Exit Button -->
+<button aria-label="Exit AR View" class="flex size-10 items-center justify-center rounded-full bg-surface backdrop-blur-xl border border-white/10 text-white hover:bg-white/20 transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background-dark">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+<!-- Compass HUD -->
+<div class="flex size-10 items-center justify-center rounded-full bg-surface backdrop-blur-xl border border-white/10 text-primary relative shadow-lg">
+<span class="material-symbols-outlined text-[24px] transform -rotate-45">explore</span>
+<!-- Subtle indicator for North -->
+<div class="absolute top-1 w-1 h-1 bg-primary rounded-full"></div>
+</div>
+</div>
+<!-- Center Interactive Area (Invisible, for gestures) -->
+<div aria-label="3D Viewport. Drag to pan, pinch to zoom." class="flex-1 w-full pointer-events-auto touch-pan-x touch-pan-y">
+<!-- Gestures are handled by JS on this invisible layer -->
+</div>
+<!-- Bottom HUD: Style Carousel -->
+<div class="w-full pb-2 pointer-events-auto">
+<!-- Carousel Container -->
+<div class="flex w-full overflow-x-auto no-scrollbar gap-5 px-2 snap-x snap-mandatory">
+<!-- Style Option 1: Minimalist (Active) -->
+<button class="flex flex-col items-center justify-center gap-2 min-w-[72px] snap-center group focus:outline-none">
+<div class="size-16 rounded-full bg-center bg-cover border-2 border-primary shadow-[0_0_15px_rgba(240,170,66,0.4)] transition-transform group-hover:scale-105 group-active:scale-95" data-alt="Minimalist furniture style preview" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBMs6Xw0IRB5atvPy9cvWW4OnIN7sk3Hqr4Y49BLhUoCPYMjauDQsUHv03TOb-YqSydG0UwI3qRzxYs9Chl-1QX6gGkF_2T5N2myl6Pdni7W8jNP835qnf7yplkInj_vwTaEu0OLwbAU9M8ryF2vFqtutzYBjYX7hJLIjYtznQHiB0G82tZcWkzAMluPZxdIIMDfNjrPiUTd7fXykwROAK1zsd-STm4wkAYWMOaK8S3Zr6qEN1qpYD-biz_DC_RnQOvBKGUlkFF3zM');"></div>
+<span class="text-white text-[12px] font-medium tracking-wide uppercase">Minimalist</span>
+</button>
+<!-- Style Option 2: Art Deco -->
+<button class="flex flex-col items-center justify-center gap-2 min-w-[72px] snap-center group focus:outline-none opacity-70 hover:opacity-100 transition-opacity">
+<div class="size-16 rounded-full bg-center bg-cover border-2 border-transparent group-hover:border-white/50 transition-all group-active:scale-95" data-alt="Art Deco furniture style preview" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDQIYdrHn2_qbrjr95uPdxyJWdx0NeStl3vD6uZMcMGLKJDfblPueC0bP3-R_0StI86yAcJLxI1YKsIrnwWfBXrBhTq2ARGkjQEZIAHS_Zpe4qVGVGoxSAKfUaEaEZ_CptB-jpv46EbAZssD4xgq1LCkpKLOrmucMeiFcACWkbcBoO_gSsZi3Av8nK1Zl3aFv8n0JAjPnK_kIO_PjlAPaFNC436iOmQygTg11OLr389PVz_6me-ufJ7H8XXWUGw2b87gmw1uiOyksw');"></div>
+<span class="text-white text-[12px] font-medium tracking-wide uppercase">Art Deco</span>
+</button>
+<!-- Style Option 3: Mid-Century -->
+<button class="flex flex-col items-center justify-center gap-2 min-w-[72px] snap-center group focus:outline-none opacity-70 hover:opacity-100 transition-opacity">
+<div class="size-16 rounded-full bg-center bg-cover border-2 border-transparent group-hover:border-white/50 transition-all group-active:scale-95" data-alt="Mid-Century furniture style preview" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCWrstdjh62nyAMuHqDD_UfyrhIn_wzsOnsalJrFkwt42k5IeSyrNngc89xIN35d9JawTHceWQy_BtpR1Lu-P9Qm0AmipiwAyeKoY1Q37Gfhhn-wDpE2vSg9R03Fx14y1lCr-88BLTNjlLpOVQMuUQanKEjz3QFMvEN6qSWATX7S8LvadPlamcpI3iXY5y7s4OgMGXI7s5vDgzHla_9HGlX6RpgVFEH5Z3Gor2N-0iceg72ViFB2D5xwcR_jji2_yMZbW1BoeiHhqE');"></div>
+<span class="text-white text-[12px] font-medium tracking-wide uppercase">Mid-Century</span>
+</button>
+<!-- Style Option 4: Contemporary -->
+<button class="flex flex-col items-center justify-center gap-2 min-w-[72px] snap-center group focus:outline-none opacity-70 hover:opacity-100 transition-opacity">
+<div class="size-16 rounded-full bg-center bg-cover border-2 border-transparent group-hover:border-white/50 transition-all group-active:scale-95" data-alt="Contemporary furniture style preview" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCLRSnoEeCNzBBVD9QSL6UH-7DF5UImFMM9uLP5ZnwpRF28vj2R1KwwBV25mDDt_3S619x9w7M17O1LM06XO3vnOhobXpLfERiPr4c62VopaeYuMLoGe_yn_SiTOeEbqdx3W5fT7Kp4xtmoEgdo1QHxlyHULjBRGy8M0u2o9VMBeTvmljkcKX8WL7pL8HbXBfxycakgrUmGWhF3a2XqecKSZZyecxJPep_BGQJDphCL5T58Ib2IVqE9nIg_RNOVCpidozGb3u70Dig');"></div>
+<span class="text-white text-[12px] font-medium tracking-wide uppercase">Contemporary</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>
