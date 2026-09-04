@@ -1,9 +1,0 @@
-{
-  "name": "maison-landing",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": {
-    "dev": "npx serve public -l 3000",
-    "start": "npx serve public -l 3000"
-  }
-}
